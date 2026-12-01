@@ -110,5 +110,9 @@ Thumbs.db
 [Dd]atasets/
 dataset*/
 Dataset*/
+**/dataset/
+**/datasets/
+evaluation_results/
+
 
 
