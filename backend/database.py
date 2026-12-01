@@ -27,7 +27,7 @@ else:
         clean_query = urlencode({k: v[0] for k, v in query_params.items()})
         DATABASE_URL = urlunparse(parsed._replace(query=clean_query))
 
-engine = create_async_engine(DATABASE_URL, echo=False, connect_args=connect_args)
+engine = create_async_engine(DATABASE_URL, echo=False, connect_args=connect_args, pool_pre_ping=True)
 AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
 Base = declarative_base()
 

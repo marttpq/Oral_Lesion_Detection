@@ -242,6 +242,15 @@ def get_root_yolo_model_v7():
         if _ROOT_MODEL_V7 is not None:
             return _ROOT_MODEL_V7
         try:
+            # Resolve module name collision between backend/models.py and yolo-service/models/
+            existing_models = sys.modules.get("models")
+            if existing_models is not None and not hasattr(existing_models, "__path__"):
+                sys.modules.pop("models", None)
+            yolo_dir_str = str(YOLO_SERVICE_DIR)
+            if yolo_dir_str in sys.path:
+                sys.path.remove(yolo_dir_str)
+            sys.path.insert(0, yolo_dir_str)
+
             from models.experimental import attempt_load
             v7_path = YOLO_SERVICE_DIR / "yolov7.pt"
             device = torch.device("cpu")
