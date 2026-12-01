@@ -37,7 +37,7 @@ const LESION_LOCATION_MAP = {
 };
 
 export default function Dashboard() {
-  const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+  const BACKEND_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
   const { t } = useLanguage();
   const { user } = useAuth(); // Retrieve authenticated user
 
@@ -107,7 +107,7 @@ export default function Dashboard() {
       }
       formData.append('text', promptText);
 
-      const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+      const BACKEND_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
       let apiResult = null;
 
       try {

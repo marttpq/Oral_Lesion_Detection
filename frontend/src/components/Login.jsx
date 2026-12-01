@@ -16,7 +16,7 @@ export default function Login() {
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
-    const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+    const BACKEND_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
 
     const handleEmailSubmit = async (e) => {
         e.preventDefault();
